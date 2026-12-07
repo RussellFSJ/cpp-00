@@ -16,4 +16,6 @@ build
 // vs code settings
 .vscode
 
-
+// 42-tutor
+.tutor
+AGENTS.md
