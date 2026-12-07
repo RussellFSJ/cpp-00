@@ -18,6 +18,7 @@ build
 
 // 42-tutor
 .tutor
+.agents
 AGENTS.md
 
 // cpp-00
