@@ -17,6 +17,7 @@ build
 .vscode
 
 // 42-tutor
+.agents
 .tutor
 .agents
 AGENTS.md
