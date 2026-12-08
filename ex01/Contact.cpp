@@ -1,5 +1,9 @@
 #include "Contact.hpp"
 
+Contact::Contact()
+{
+}
+
 bool Contact::init(const std::string& first_name, 
 	const std::string& last_name, const std::string& nickname, 
 	const std::string& phone_number, const std::string& darkest_secret)
@@ -18,27 +22,27 @@ bool Contact::init(const std::string& first_name,
 	return false;
 }
 
-std::string Contact::get_first_name(void) const
+std::string Contact::get_first_name() const
 {
 	return this->first_name;
 }
 
-std::string Contact::get_last_name(void) const
+std::string Contact::get_last_name() const
 {
 	return this->last_name;
 }
 
-std::string Contact::get_nickname(void) const
+std::string Contact::get_nickname() const
 {
 	return this->nickname;
 }
 
-std::string Contact::get_phone_number(void) const
+std::string Contact::get_phone_number() const
 {
 	return this->phone_number;
 }
 
-std::string Contact::get_darkest_secret(void) const
+std::string Contact::get_darkest_secret() const
 {
 	return this->darkest_secret;
 }

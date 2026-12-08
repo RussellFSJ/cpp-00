@@ -6,14 +6,15 @@
 class Contact
 {
 public:
+	Contact();
 	bool init(const std::string& first_name, 
 		const std::string& last_name, const std::string& nickname, 
 		const std::string& phone_number, const std::string& darkest_secret);
-	std::string get_first_name(void) const;
-	std::string get_last_name(void) const;
-	std::string get_nickname(void) const;
-	std::string get_phone_number(void) const;
-	std::string get_darkest_secret(void) const;
+	std::string get_first_name() const;
+	std::string get_last_name() const;
+	std::string get_nickname() const;
+	std::string get_phone_number() const;
+	std::string get_darkest_secret() const;
 
 private:
 	std::string first_name;
