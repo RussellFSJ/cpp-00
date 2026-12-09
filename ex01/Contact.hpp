@@ -7,9 +7,12 @@ class Contact
 {
 public:
 	Contact();
-	bool init(const std::string& first_name, 
-		const std::string& last_name, const std::string& nickname, 
-		const std::string& phone_number, const std::string& darkest_secret);
+	bool init(const std::string &first_name, 
+		const std::string &last_name, const std::string &nickname, 
+		const std::string &phone_number, const std::string &darkest_secret);
+	static bool is_nonempty(const std::string &input);
+	static bool is_valid_name(const std::string &name);
+	static bool is_valid_number(const std::string &phone_number);
 	std::string get_first_name() const;
 	std::string get_last_name() const;
 	std::string get_nickname() const;
@@ -22,8 +25,7 @@ private:
 	std::string nickname;
 	std::string phone_number;
 	std::string darkest_secret;
-	bool is_valid_name(const std::string& name);
-	bool is_valid_number(const std::string& phone_number);
+
 };
 
 #endif
