@@ -5,9 +5,10 @@
 // executables
 *.out
 
-// object files
+// object/depenency files
 build
 *.o
+*.d
 
 // libraries
 *.a
@@ -19,8 +20,8 @@ build
 // 42-tutor
 .agents
 .tutor
-.agents
 AGENTS.md
 
 // cpp-00
 ex00/megaphone
+ex01/phonebook
