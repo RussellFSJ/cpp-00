@@ -1,6 +1,8 @@
 #include "PhoneBook.hpp"
 
-int main(int argc, char **argv)
+int main()
 {
+	PhoneBook phonebook;
+	phonebook.run_command_loop();
 	return 0;
 }

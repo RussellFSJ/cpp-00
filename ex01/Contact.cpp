@@ -22,31 +22,6 @@ bool Contact::init(const std::string &first_name,
 	return false;
 }
 
-bool Contact::is_nonempty(const std::string &input)
-{
-	return !input.empty();
-}
-
-bool Contact::is_valid_name(const std::string &name)
-{
-	if (name.empty())
-		return false;
-	for (std::string::size_type i = 0; i < name.size(); i++)
-		if (name[i] >= '0' && name[i] <= '9')
-			return false;
-	return true;
-}
-
-bool Contact::is_valid_number(const std::string &phone_number)
-{
-	if (phone_number.empty())
-		return false;
-	for (std::string::size_type i = 0; i < phone_number.size(); i++)
-		if (phone_number[i] < '0' || phone_number[i] > '9')
-			return false;
-	return true;
-}
-
 std::string Contact::get_first_name() const
 {
 	return this->first_name;
@@ -70,4 +45,29 @@ std::string Contact::get_phone_number() const
 std::string Contact::get_darkest_secret() const
 {
 	return this->darkest_secret;
+}
+
+bool Contact::is_nonempty(const std::string &input)
+{
+	return !input.empty();
+}
+
+bool Contact::is_valid_name(const std::string &name)
+{
+	if (name.empty())
+		return false;
+	for (std::string::size_type i = 0; i < name.size(); i++)
+		if (name[i] >= '0' && name[i] <= '9')
+			return false;
+	return true;
+}
+
+bool Contact::is_valid_number(const std::string &phone_number)
+{
+	if (phone_number.empty())
+		return false;
+	for (std::string::size_type i = 0; i < phone_number.size(); i++)
+		if (phone_number[i] < '0' || phone_number[i] > '9')
+			return false;
+	return true;
 }
