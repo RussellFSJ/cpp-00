@@ -51,33 +51,6 @@ bool PhoneBook::handle_add()
 	return false;
 }
 
-bool PhoneBook::handle_search()
-{
-	if (!contact_count)
-	{
-		std::cout << "There are no contacts in the phonebook." << '\n';
-		return true;
-	}
-	
-	display_table();
-	return search_contact();
-}
-
-bool PhoneBook::prompt_for_field(const std::string &field, std::string &input, 
-		bool (*validator)(const std::string &), const std::string &err_msg)
-{
-	while (true)
-	{
-		std::cout << field;
-		if (!std::getline(std::cin, input))
-			return false;
-		if (validator(input))
-			break;
-		std::cout << err_msg << '\n';
-	}
-	return true;
-}
-
 bool PhoneBook::add_contact(const std::string &first_name, 
 		const std::string &last_name, const std::string &nickname,
 		const std:: string &phone_number, const std::string &darkest_secret)
@@ -96,6 +69,18 @@ bool PhoneBook::add_contact(const std::string &first_name,
 	std::cout << "Failed to add contact to phonebook." << '\n';
 	return false;
 };
+
+bool PhoneBook::handle_search()
+{
+	if (!contact_count)
+	{
+		std::cout << "There are no contacts in the phonebook." << '\n';
+		return true;
+	}
+	
+	display_table();
+	return search_contact();
+}
 
 bool PhoneBook::search_contact()
 {
@@ -135,6 +120,15 @@ void PhoneBook::display_table() const
 		display_column(i, contacts[i]);
 }
 
+void PhoneBook::display_column(const int &index, const Contact &contact)
+{
+	std::cout << std::right 
+		<< std::setw(10) << index << '|'
+		<< std::setw(10) << truncate(contact.get_first_name()) << '|'
+		<< std::setw(10) << truncate(contact.get_last_name()) << '|'
+		<< std::setw(10) << truncate(contact.get_nickname()) << '\n';
+}
+
 void PhoneBook::display_contact(const std::string &index) const
 {
 	Contact contact = contacts[index[0] - '0'];
@@ -144,6 +138,21 @@ void PhoneBook::display_contact(const std::string &index) const
 	std::cout << "Nickname: " << contact.get_nickname() << '\n';
 	std::cout << "Phone Number: " << contact.get_phone_number() << '\n';
 	std::cout << "Darkest Secret: " << contact.get_darkest_secret() << '\n';
+}
+
+bool PhoneBook::prompt_for_field(const std::string &field, std::string &input, 
+		bool (*validator)(const std::string &), const std::string &err_msg)
+{
+	while (true)
+	{
+		std::cout << field << '\n';
+		if (!std::getline(std::cin, input))
+			return false;
+		if (validator(input))
+			break;
+		std::cout << err_msg << '\n';
+	}
+	return true;
 }
 
 std::string PhoneBook::truncate(const std::string &info)
@@ -158,12 +167,3 @@ std::string PhoneBook::truncate(const std::string &info)
 
 	return truncated_info;
 }
-
-void PhoneBook::display_column(const int &index, const Contact &contact)
-{
-	std::cout << std::right 
-		<< std::setw(10) << index << '|'
-		<< std::setw(10) << truncate(contact.get_first_name()) << '|'
-		<< std::setw(10) << truncate(contact.get_last_name()) << '|'
-		<< std::setw(10) << truncate(contact.get_nickname()) << '\n';
-}	
