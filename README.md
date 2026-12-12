@@ -36,5 +36,5 @@ Enter `ADD` to save a contact, `SEARCH` to list contacts and select one by index
 - Keep contact fields private and validate all inputs before changing them. Trailing `const` lets getters work with read-only contacts.
 - Track the number of saved contacts separately from the next write slot. The count stays at eight while the write slot wraps around to replace the oldest entry.
 - Distinguish an empty search from EOF. An empty search returns to the command prompt. EOF ends the loop.
-- `std::setw(10)` sets a minimum width of 10 characters. 
+- `std::setw(10)` sets a minimum width of 10 characters. A string of 12 characters will display all 12 characters. 
 - Compiler-generated `.d` files tell Make which objects to rebuild when a header changes.
